@@ -4,7 +4,7 @@ export type UserOptions = {
   projectName: string;
   orm: "prisma" | "drizzle";
   database: "postgres" | "mongodb";
-  auth: boolean;
+  auth: "better-auth" | "passport" | "none";
   packageManager: "npm" | "pnpm" | "yarn";
 };
 
@@ -38,12 +38,14 @@ export async function getUserOptions(
         ],
       },
       {
-        type: initial?.auth !== undefined ? null : "toggle",
+        type: initial?.auth ? null : "select",
         name: "auth",
-        message: "Include authentication?",
-        initial: true,
-        active: "yes",
-        inactive: "no",
+        message: "Authentication",
+        choices: [
+          { title: "Better Auth", value: "better-auth" },
+          { title: "Passport", value: "passport" },
+          { title: "None", value: "none" },
+        ],
       },
       {
         type: initial?.packageManager ? null : "select",

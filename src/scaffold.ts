@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 
 function resolveTemplateName(options: UserOptions): string {
   const base = `${options.orm}-${options.database}`;
-  return options.auth ? `${base}-auth` : base;
+  return options.auth === "none" ? base : `${base}-${options.auth}`;
 }
 
 async function replaceInFile(

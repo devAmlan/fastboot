@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 
 function resolveTemplateName(options: UserOptions): string {
   const base = `${options.orm}-${options.database}`;
-  return options.auth ? `${base}-auth` : base;
+  return options.auth === "none" ? base : `${base}-${options.auth}`;
 }
 
 async function replaceInFile(
@@ -70,7 +70,9 @@ export async function createProject(options: UserOptions): Promise<void> {
     pc.cyan(`\nScaffolding project into ${pc.bold(options.projectName)}...\n`),
   );
 
-  await fs.copy(templateDir, targetDir);
+  await fs.copy(templateDir, targetDir, {
+    filter: (src) => !src.includes("node_modules"),
+  });
 
   await replaceRecursive(targetDir, {
     __PROJECT_NAME__: options.projectName,

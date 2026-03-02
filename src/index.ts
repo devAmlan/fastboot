@@ -7,8 +7,7 @@ import { createProject } from "./scaffold.js";
 
 async function main() {
   const argv = minimist(process.argv.slice(2), {
-    boolean: ["auth"],
-    string: ["orm", "database", "pm"],
+    string: ["orm", "database", "auth", "pm"],
   });
 
   const initial: Partial<UserOptions> = {};
@@ -22,8 +21,8 @@ async function main() {
   if (argv.database) {
     initial.database = argv.database as UserOptions["database"];
   }
-  if (argv.auth !== undefined) {
-    initial.auth = argv.auth;
+  if (argv.auth) {
+    initial.auth = argv.auth as UserOptions["auth"];
   }
   if (argv.pm) {
     initial.packageManager = argv.pm as UserOptions["packageManager"];

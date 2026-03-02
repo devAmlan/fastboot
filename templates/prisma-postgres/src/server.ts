@@ -1,11 +1,11 @@
-import express from "express";
+import express, { type Request, type Response } from "express";
 
 export function createServer() {
   const app = express();
 
   app.use(express.json());
 
-  app.get("/health", (_req, res) => {
+  app.get("/health", (_req: Request, res: Response) => {
     res.json({ status: "ok" });
   });
 
